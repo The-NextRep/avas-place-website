@@ -15,6 +15,8 @@ A plain static site, no build step needed to publish. Open `index.html` in a bro
 - `schools.html` — school/district/college licenses, Title I, and the request form (generated; requests email the address in `CONTACT` in `tools/build_course_pages.py`)
 - `naythan.html` — Naythan Mulugeta athlete fundraiser
 - `athletes.html` — Aspiring Athlete Program page
+- `insights.html`, `what-we-do.html`, `our-programs.html`, `why-it-matters.html` — Insights (owner, Dec 20 2026: "begin insights page" about what we do, the programs and why it matters). Hand-written pages styled by `insights.css`; to add an article, copy one, change its text, title and description, and add a card on `insights.html` and a line in `sitemap.xml`. The wording is the site's, built from what the site already says; change it if the owner sends her own.
+- `sitemap.xml`, `robots.txt` — for search engines; add new public pages to the sitemap
 - `apply.html` — parent/guardian registration for the Aspiring Athlete Program (opens a pre-filled email to the contact address)
 - `images/sports/` — original sports illustrations (redraw with `python3 tools/make_sports_art.py`)
 - `styles.css` — all styling; brand colors and fonts are set at the top under `:root` (logo navy `#0B3A5C`, logo gold `#E0A93B`)
