@@ -31,6 +31,8 @@ The catalog summaries live in `tools/build_courses.py`; the full course pages (s
 python3 tools/build_courses.py
 ```
 
+Search listings: where a course's own title or opening line is much shorter or longer than a search result shows, `SEARCH_TITLE` and `SEARCH_DESC` in `tools/build_course_pages.py` hold the hidden title and description for that page (they restate what the page says and do not appear on it).
+
 ## Still to fill in
 
 Search for `[` in `index.html` and `tools/courses.template.html`:

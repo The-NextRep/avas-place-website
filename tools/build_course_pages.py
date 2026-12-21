@@ -49,6 +49,36 @@ HEAD, rest = TEMPLATE.split('<main id="main">', 1)
 FOOT = "</main>" + rest.split("</main>", 1)[1]
 
 
+# Search listings only: the browser-tab title and the hidden description that search engines show.
+# Nothing here appears on the page itself. Used where a page's own title or opening line is much
+# shorter or longer than a search result shows (titles about 50-65 characters, descriptions 120-160).
+# Each one restates what that course page already says; keep it that way when editing.
+SEARCH_TITLE = {
+    8: "SAT Prep: Free Course, Grades 10–12",
+    9: "Entrepreneurship: Free Six-Week Course",
+    13: "NIL & Recruiting: Free Athlete Course",
+    14: "Real Life Money: Free Money Skills Course",
+    17: "Smart About AI: Free Course for Families",
+    18: "Find Your People: Free Friendship Course",
+    21: "My Voice, My Plan: Self-Advocacy Course",
+}
+SEARCH_DESC = {
+    3: "Feedback is about the work, not your worth. A free four-session course where learners practice hearing feedback, sorting it and using it.",
+    8: "Free self-paced SAT prep for grades 10–12 and adults returning to school: six modules on calm pacing and fixing repeat mistakes, not cramming.",
+    9: "A free six-module course for college students and first-year adults: take a small business idea from problem to first paying customer in six weeks.",
+    12: "Scammers count on panic and shame. Learners practice slowing down, spotting red flags and knowing what to do and who to tell when something goes wrong online.",
+    13: "Free course for athletes in grades 9–12 and college, and their families: learn the NIL and recruiting rules, the money and the red flags before the first offer.",
+    14: "Money gets real fast: a first paycheck, a first credit card, a first doctor's bill. A free course in the money skills recent grads wish they'd been taught.",
+    15: "Emotions are information. Learners build a bigger feelings vocabulary, read what others are feeling and manage big emotions so they can choose how to respond.",
+    16: "Learners tell bullying apart from everyday conflict, practice what to do when it happens to them, and learn safe ways to step in for someone else.",
+    17: "A free course where learners find out what AI is and isn't, catch it when it's wrong, protect their privacy and use it honestly, with families alongside.",
+    18: "Making friends is a skill anyone can practice. Learners practice starting conversations, joining in, keeping friendships strong and repairing them.",
+    19: "A free first-job course: learners build a first resume, practice interviewing and learn the workplace habits employers say new hires are missing.",
+    20: "College isn't the only road. Learners explore skilled trades and other careers and compare apprenticeships, certificates and college side by side.",
+    21: "A free self-advocacy course: students with disabilities, and anyone who needs support, practice speaking up, leading their own plans and knowing their rights.",
+}
+
+
 def head(page_title, desc):
     h = re.sub(r"<title>.*?</title>", f"<title>{e(page_title)} — Ava's Place Foundation</title>", HEAD, flags=re.S)
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">', h)
@@ -67,7 +97,7 @@ def course_page(n):
     i = ORDER.index(n)
     prev_n, next_n = (ORDER[i - 1] if i > 0 else None), (ORDER[i + 1] if i < len(ORDER) - 1 else None)
 
-    out = [head(title(n), tidy(c["idea"]))]
+    out = [head(SEARCH_TITLE.get(n, title(n)), SEARCH_DESC.get(n, tidy(c["idea"])))]
     out.append(f'''
     <section class="page-hero bg-sky course-hero">
       <div class="container">
@@ -240,7 +270,7 @@ def start_page():
       </div>
     </section>
 '''
-    return head("Start Learning Free", "Free Ava's Place courses for every family: pick your stage and follow a suggested learning path.") + body + FOOT
+    return head("Start Learning Free", "Free Ava's Place courses for every family, no account needed. Pick your stage, from K–5 to college, and follow a suggested learning path.") + body + FOOT
 
 
 def certificate_page():
@@ -336,7 +366,7 @@ def schools_page():
       </div>
     </section>
 '''
-    return head("Schools & Colleges", "Ava's Place school, district and college licenses, and free access for Title I schools.") + body + FOOT
+    return head("Schools & Colleges", "Ava's Place school, district and college licenses for 21 life-skills courses: training, support and reporting, with free access for Title I schools.") + body + FOOT
 
 
 (ROOT / "start.html").write_text(start_page())
